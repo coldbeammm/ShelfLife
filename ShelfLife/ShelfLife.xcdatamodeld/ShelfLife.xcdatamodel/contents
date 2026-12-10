@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24000" systemVersion="24A335" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="SavedBook" representedClassName="SavedBook" syncable="YES">
+        <attribute name="author" attributeType="String"/>
+        <attribute name="coverId" optional="YES" attributeType="Integer 64" usesScalarValueType="NO"/>
+        <attribute name="dateAdded" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="pages" optional="YES" attributeType="Integer 64" usesScalarValueType="NO"/>
+        <attribute name="statusValue" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="workKey" attributeType="String"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="workKey"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+</model>
