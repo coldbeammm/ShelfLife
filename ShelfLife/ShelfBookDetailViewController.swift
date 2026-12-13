@@ -242,12 +242,16 @@ final class ShelfBookDetailViewController: UIViewController {
 
     @objc private func saveChanges() {
         guard let editedPage else { return }
+        let wasFinished = savedBook.readingStatus == .finished
         do {
             try coreDataManager.update(savedBook, status: selectedStatus, notes: editedNotes, currentPage: editedPage)
             pageField.text = String(savedBook.currentPage)
             view.endEditing(true)
             updateProgress(animated: true)
             updateSaveButton()
+            if !wasFinished && savedBook.readingStatus == .finished {
+                showConfetti()
+            }
         } catch {
             let alert = UIAlertController(
                 title: "Couldn't Save Changes", message: "Please try again.", preferredStyle: .alert

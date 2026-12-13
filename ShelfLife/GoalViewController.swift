@@ -110,6 +110,7 @@ final class GoalViewController: UIViewController {
                 progressLabel.text = "Set how many books you want to finish this year."
             } else if finished >= goal {
                 progressLabel.text = "Goal reached"
+                celebrateIfNeeded(year: year, goal: goal)
             } else {
                 let remaining = goal - finished
                 progressLabel.text = remaining == 1 ? "1 book to go" : "\(remaining) books to go"
@@ -121,6 +122,13 @@ final class GoalViewController: UIViewController {
             progressLabel.text = "Couldn't load your reading progress."
             ring.setProgress(0, animated: false)
         }
+    }
+    
+    private func celebrateIfNeeded(year: Int, goal: Int) {
+        let key = "celebratedGoal.\(year).\(goal)"
+        guard !defaults.bool(forKey: key) else { return }
+        defaults.set(true, forKey: key)
+        showConfetti()
     }
 
     @objc private func editGoal() {

@@ -223,6 +223,9 @@ final class BookDetailViewController: UIViewController {
             try CoreDataManager.shared.add(book: book, status: status)
             playAddedAnimation()
             updateAddButton()
+            if status == .finished {
+                showConfetti()
+            }
         } catch {
             showError(error)
         }
